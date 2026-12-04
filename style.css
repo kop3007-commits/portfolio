@@ -810,10 +810,11 @@ img { display: block; max-width: 100%; }
   line-height: 1.4;
   letter-spacing: -1px;
   margin-bottom: 44px;
+  color: #f4f1ec;
 }
 
 .contact__title span {
-  color: var(--pink-accent);
+  color: #f4f1ec;
 }
 
 .contact__cards {
