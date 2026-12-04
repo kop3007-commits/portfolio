@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1369.42" height="2630.6" viewBox="0 0 1369.42 2630.6" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Clipping - &#235;&#176;&#176;&#234;&#178;&#189;">
+<path id="&#235;&#176;&#176;&#234;&#178;&#189;" d="M36.5166 17.6022H1233.49V2630.6H36.5166V17.6022Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F4F1EC"/>
+<mask id="mask0_0_83" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="36" y="17" width="1198" height="2614">
+<path id="Mask - &#235;&#176;&#176;&#234;&#178;&#189;" d="M36.5166 17.6022H1233.49V2630.6H36.5166V17.6022Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F4F1EC"/>
+</mask>
+<g mask="url(#mask0_0_83)">
+<path id="Ellipse 1 copy" d="M1273.4 1667.65C1326.43 1667.65 1369.42 1710.63 1369.42 1763.66C1369.42 1816.69 1326.43 1859.67 1273.4 1859.67C1220.38 1859.67 1177.39 1816.69 1177.39 1763.66C1177.39 1710.63 1220.38 1667.65 1273.4 1667.65Z" fill-rule="evenodd" clip-rule="evenodd" fill="#DFA7B4"/>
+<path id="Ellipse 1 copy 3" d="M1176.91 1916.64C1253.39 1916.64 1315.4 1978.64 1315.4 2055.12C1315.4 2131.61 1253.39 2193.61 1176.91 2193.61C1100.42 2193.61 1038.42 2131.61 1038.42 2055.12C1038.42 1978.64 1100.42 1916.64 1176.91 1916.64Z" stroke-width="50" stroke="#DFA7B4"/>
+<path id="Ellipse 1 copy 2" d="M52.5984 1030.7C81.6478 1030.7 105.197 1054.25 105.197 1083.3C105.197 1112.35 81.6478 1135.9 52.5984 1135.9C23.5491 1135.9 0 1112.35 0 1083.3C0 1054.25 23.5491 1030.7 52.5984 1030.7Z" fill-rule="evenodd" clip-rule="evenodd" fill="#DFA7B4"/>
+<path id="Ellipse 1" d="M1168.22 0C1244.71 0.000189669 1306.71 62.0023 1306.71 138.486C1306.71 214.971 1244.71 276.974 1168.22 276.975C1091.74 276.975 1029.73 214.971 1029.73 138.486C1029.73 62.0022 1091.74 0 1168.22 0Z" stroke-width="56" stroke="#DFA7B4"/>
+</g>
+</g>
+</svg>
