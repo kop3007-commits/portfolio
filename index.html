@@ -112,7 +112,7 @@
               </div>
               <div class="tool-item" title="Blender 3D">
                 <img src="./assets/10727.png" alt="Blender">
-                <span>Bl</span>
+                <span>&nbsp;&nbsp;&nbsp;&nbsp;Blender</span>
               </div>
             </div>
             <p class="tool-note">
@@ -276,15 +276,15 @@
           </div>
         </div>
 
-        <!-- 메인 포트폴리오 그리드 -->
+        <!-- 메인 포트폴리오 그리드 (data.json 연동) -->
         <ul class="work-grid" id="workGrid"></ul>
 
-        <!-- MORE WORKS 영역 -->
+        <!-- MORE WORKS 영역 (more.json 연동) -->
         <div class="more-works section-reveal">
           <div class="more-works__head">
             <h3>MORE WORKS</h3>
             <span class="line"></span>
-            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="view-all-btn">
+            <a href="https://www.youtube.com/@sjdggb1346" target="_blank" rel="noopener noreferrer" class="view-all-btn">
               VIEW ALL ↗
             </a>
           </div>
@@ -296,15 +296,17 @@
     <!-- 4. CONTACT SECTION -->
     <section id="contact" class="contact">
       <div class="container contact__inner section-reveal">
-        <div class="contact__badge">
+        <!-- <div class="contact__badge">
           <span>NEW MESSAGE</span>
           <span class="badge-count">1</span>
-        </div>
+        </div> -->
+
+        <figure class="icon_contact"><img src="./assets/icon_contact.png" alt=""></figure>
 
         <h2 class="contact__title">
-          모션그래픽, 3D 영상, 인포그래픽 영상<br>
+          <span>모션그래픽, 3D 영상, 인포그래픽 영상</span><br>
           제작 업무에 지원합니다.<br>
-          <span>편하게 연락 주세요.</span>
+          편하게 연락 주세요.
         </h2>
 
         <div class="contact__cards">
@@ -339,7 +341,7 @@
   <!-- 복사 완료 토스트 메시지 -->
   <div class="toast" id="copyToast" role="status" aria-live="polite">클립보드에 복사되었습니다!</div>
 
-  <!-- 작품 상세 레이어 팝업 -->
+  <!-- 작품 상세 레이어 팝업 (data.json & more.json 공통 연동) -->
   <div class="work-modal" id="workModal" aria-hidden="true">
     <div class="work-modal__backdrop" data-close-modal></div>
 
@@ -368,7 +370,7 @@
 
         <!-- 오른쪽 영역 -->
         <div class="work-modal__right">
-          <span class="work-modal__badge">작업 과정</span>
+          <p class="work-modal__badge"><span>작업 과정</span></p>
 
           <section class="work-modal__section">
             <h4>기획 포인트</h4>

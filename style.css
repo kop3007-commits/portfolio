@@ -248,10 +248,14 @@ img { display: block; max-width: 100%; }
 }
 
 .keyword-pill {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   padding: 10px 18px;
   border-radius: 999px;
   background: var(--white);
-  border: 1.5px solid rgba(40, 67, 113, 0.22);
+  border: 1.5px solid #dfa7b4;
   text-align: center;
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
@@ -272,6 +276,7 @@ img { display: block; max-width: 100%; }
 .keyword-pill span {
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.2;
   color: var(--teal-accent);
 }
 
@@ -665,17 +670,25 @@ img { display: block; max-width: 100%; }
 
 .more-works__head .line {
   flex: 1;
-  height: 1px;
-  background: rgba(244, 241, 236, 0.25);
+  height: 2px;
+  background: #578497;
 }
 
 .view-all-btn {
   padding: 8px 18px;
   border-radius: 999px;
-  border: 1.5px solid var(--cream-bg);
+  border: 2px solid var(--pink-accent);
   font-size: 14px;
   font-weight: 800;
   transition: all 0.2s ease;
+}
+.view-all-btn::before {
+  content:'';
+  width:30px; height:20px;
+  background: url('./assets/icon_youtube.png') no-repeat;
+  background-size: contain;
+  display: inline-block;
+  position: relative;top:3px;
 }
 
 .view-all-btn:hover {
@@ -744,6 +757,14 @@ img { display: block; max-width: 100%; }
   white-space: nowrap;
   transition: all 0.2s ease;
 }
+.more-row__btn::before {
+  content:'';
+  width:26px; height:16px;
+  background: url('./assets/icon_youtube.png') no-repeat;
+  background-size: contain;
+  display: inline-block;
+  position: relative;top:3px;
+}
 
 .more-row:hover .more-row__btn {
   background: var(--pink-accent);
@@ -753,7 +774,7 @@ img { display: block; max-width: 100%; }
 /* 4. CONTACT SECTION */
 .contact {
   padding: 96px 0;
-  background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy-deep) 100%);
+  background: var(--navy-dark);
   color: var(--cream-bg);
   text-align: center;
 }
@@ -823,12 +844,13 @@ img { display: block; max-width: 100%; }
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: var(--pink-light);
+  /* background: var(--pink-light); */
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
+  /* padding: 10px; */
 }
+.contact-card__icon img{width:40px;}
 
 .contact-card__text .label {
   display: block;
@@ -842,10 +864,11 @@ img { display: block; max-width: 100%; }
   font-weight: 800;
   color: var(--navy-dark);
 }
+.icon_contact img{margin:0 auto 30px auto;}
 
 /* FOOTER & TOAST */
 .footer {
-  background: var(--navy-deep);
+  background: var(--navy-dark);
   color: rgba(244, 241, 236, 0.5);
   text-align: center;
   padding: 24px;
@@ -876,7 +899,7 @@ img { display: block; max-width: 100%; }
   transform: translate(-50%, 0);
 }
 
-/* MODAL (기존 디자인 디테일 유지 + 반응형 개선) */
+/* MODAL */
 .work-modal {
   position: fixed;
   inset: 0;
@@ -908,7 +931,6 @@ img { display: block; max-width: 100%; }
   width: 100%;
   max-width: 1080px;
   max-height: 90vh;
-  overflow-y: auto;
   background: var(--navy-dark);
   color: var(--cream-bg);
   border: 1.5px solid rgba(223, 167, 180, 0.45);
@@ -1041,10 +1063,14 @@ img { display: block; max-width: 100%; }
 }
 
 .work-modal__right {
-  padding-top: 38px;
+  margin-top: 38px;
+  padding-right:20px;
+  height:600px;
+  overflow-y: auto;
 }
 
-.work-modal__badge {
+.work-modal__badge{display: flex; align-items: center;}
+.work-modal__badge span{
   display: inline-block;
   padding: 5px 14px;
   border-radius: 999px;
@@ -1052,7 +1078,15 @@ img { display: block; max-width: 100%; }
   color: var(--navy-dark);
   font-size: 13.5px;
   font-weight: 800;
+  flex-shrink: 0;
 }
+.work-modal__badge::after{
+  content:'';
+  border-top: 2px solid rgba(244, 241, 236, 0.15);
+  height:2px;
+  width:100%;
+}
+
 
 .work-modal__section {
   margin-top: 20px;
