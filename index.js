@@ -207,6 +207,56 @@ function closeWorkModal() {
 document.addEventListener("DOMContentLoaded", () => {
   loadPortfolioData();
 
+// 모바일 버거 메뉴 토글
+  const burgerBtn = document.getElementById("gnbBurger");
+  const gnbMenu = document.getElementById("gnbMenu");
+
+  function setBurgerMenu(open) {
+    if (!burgerBtn || !gnbMenu) return;
+    burgerBtn.classList.toggle("is-open", open);
+    gnbMenu.classList.toggle("is-open", open);
+    burgerBtn.setAttribute("aria-expanded", String(open));
+    burgerBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+  }
+
+  burgerBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = !gnbMenu?.classList.contains("is-open");
+    setBurgerMenu(isOpen);
+  });
+
+  gnbMenu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setBurgerMenu(false));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!gnbMenu?.classList.contains("is-open")) return;
+    if (!e.target.closest(".gnb")) {
+      setBurgerMenu(false);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 767) {
+      setBurgerMenu(false);
+    }
+  });
+
+// 맨 위로 가기 버튼
+  const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+  function toggleScrollTopBtn() {
+    if (!scrollTopBtn) return;
+    scrollTopBtn.classList.toggle("is-visible", window.scrollY > 320);
+  }
+
+  toggleScrollTopBtn();
+  window.addEventListener("scroll", toggleScrollTopBtn, { passive: true });
+
+  scrollTopBtn?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
   // 카테고리 필터 버튼
   document.querySelectorAll(".filter-btn").forEach(btn => {
     btn.addEventListener("click", () => {
