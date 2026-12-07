@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="깊이 몰입하고 유연하게 소통하는 모션 디자이너 양효정의 포트폴리오">
   <meta name="theme-color" content="#f4f1ec">
-  <link rel="icon" href="./favicon-16x16.png"> \*파비콘 변경
+  <link rel="icon" href="./favicon-16x16.png"> <!--파비콘 변경*/-->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="./style.css">
   <title>양효정 · Motion Designer Portfolio</title>
@@ -124,10 +124,10 @@
       </div>
     </section>
 
-    <!-- 2. SKILLS & WORK STYLE SECTION -->
+<!-- 2. SKILLS & WORK STYLE SECTION -->
     <section id="skills" class="skills section-reveal">
       <div class="container skills__grid">
-        <!-- 좌측: WORK STYLE & CAPABILITIES -->
+        <!-- 좌측: WORK STYLE & EDUCATION -->
         <div class="skills__col">
           <div class="info-block">
             <div class="section-label">
@@ -163,31 +163,29 @@
 
           <div class="info-block">
             <div class="section-label">
-              <h2>제작 가능한 콘텐츠</h2>
+              <h2>이수 프로그램 & 자격증</h2>
               <span class="line"></span>
             </div>
-            <div class="capability-grid">
-              <div class="cap-card">
-                <h3>Motion Graphics</h3>
-                <p>프로모션 · 인포그래픽 · 타이포그래피</p>
-              </div>
-              <div class="cap-card">
-                <h3>3D Graphics</h3>
-                <p>모델링 · 키프레임 애니메이션 · 물리 시뮬레이션</p>
-              </div>
-              <div class="cap-card">
-                <h3>Video Editing</h3>
-                <p>컷 편집 · 자막 연출 · 색 보정 · 사운드 믹싱</p>
-              </div>
-              <div class="cap-card">
-                <h3>Graphic Design</h3>
-                <p>포스터 · 썸네일 · 배너 · 그래픽 소스 · AI 활용</p>
-              </div>
-            </div>
+            <ul class="edu-list">
+              <li>
+                <span class="edu-dot"></span>
+                <div>
+                  <strong>NCS 기반 모션그래픽·영상제작 과정 이수</strong>
+                  <span class="edu-date">2026</span>
+                </div>
+              </li>
+              <li>
+                <span class="edu-dot"></span>
+                <div>
+                  <strong>멀티미디어콘텐츠제작전문가 자격증 취득</strong>
+                  <span class="edu-date">2026</span>
+                </div>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <!-- 우측: PROFICIENCY & EDUCATION -->
+        <!-- 우측: PROFICIENCY & CAPABILITIES -->
         <div class="skills__col">
           <div class="info-block">
             <div class="section-label">
@@ -235,25 +233,27 @@
 
           <div class="info-block">
             <div class="section-label">
-              <h2>이수 프로그램 & 자격</h2>
+              <h2>제작 가능한 콘텐츠</h2>
               <span class="line"></span>
             </div>
-            <ul class="edu-list">
-              <li>
-                <span class="edu-dot"></span>
-                <div>
-                  <strong>NCS 기반 모션그래픽·영상제작 과정 이수</strong>
-                  <span class="edu-date">2026</span>
-                </div>
-              </li>
-              <li>
-                <span class="edu-dot"></span>
-                <div>
-                  <strong>멀티미디어콘텐츠제작전문가 자격증 취득</strong>
-                  <span class="edu-date">2026</span>
-                </div>
-              </li>
-            </ul>
+            <div class="capability-grid">
+              <div class="cap-card">
+                <h3>Motion Graphics</h3>
+                <p>프로모션 · 인포그래픽 · 타이포그래피</p>
+              </div>
+              <div class="cap-card">
+                <h3>3D Graphics</h3>
+                <p>모델링 · 키프레임 애니메이션 · 물리 시뮬레이션</p>
+              </div>
+              <div class="cap-card">
+                <h3>Video Editing</h3>
+                <p>컷 편집 · 자막 연출 · 색 보정 · 사운드 믹싱</p>
+              </div>
+              <div class="cap-card">
+                <h3>Graphic Design</h3>
+                <p>포스터 · 썸네일 · 배너 · 그래픽 소스 · AI 활용</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -352,6 +352,21 @@
           <path d="M18 6L6 18M6 6l12 12" />
         </svg>
       </button>
+
+      
+      <button type="button" class="work-modal__arrow work-modal__arrow--prev" id="modalPrevBtn" aria-label="이전 프로젝트">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+    
+      <button type="button" class="work-modal__arrow work-modal__arrow--next" id="modalNextBtn" aria-label="다음 프로젝트">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+
 
       <div class="work-modal__body">
         <!-- 왼쪽 영역 -->

@@ -1,5 +1,7 @@
 let portfolioWorks = [];
 let moreWorks = [];
+let currentModalList = [];
+let currentModalIndex = -1;
 
 // 유튜브 URL 또는 영상 ID에서 embed용 ID 추출
 function extractYoutubeId(urlOrId) {
@@ -46,8 +48,7 @@ function renderWorks(filter = "all") {
     ? portfolioWorks
     : portfolioWorks.filter(item => item.category === filter);
 
-  grid.innerHTML = filtered.map((item, idx) => {
-    // 원본 배열 인덱스 찾기
+  grid.innerHTML = filtered.map((item) => {
     const originIndex = portfolioWorks.indexOf(item);
     const shortDesc = item.shortDesc || item.summary?.genre || "";
     return `
@@ -78,7 +79,7 @@ function renderMoreWorks() {
   if (!list) return;
 
   list.innerHTML = moreWorks.map((item, idx) => `
-    <div class="more-row"  data-index="${idx}" tabindex="0" role="button" aria-label="${item.title} 상세 보기">
+    <div class="more-row" data-index="${idx}" tabindex="0" role="button" aria-label="${item.title} 상세 보기">
       <div class="more-row__thumb">
         <img src="${item.thumbnail || './assets/9fde9.png'}" alt="${item.title}">
       </div>
@@ -96,13 +97,13 @@ function renderMoreWorks() {
 
 // 카드 및 리스트 클릭/키보드 이벤트 바인딩
 function bindCardEvents(container) {
-
   container.querySelectorAll("[data-source]").forEach(el => {
     const open = () => {
       const source = el.dataset.source;
       const index = Number(el.dataset.index);
-      const item = source === "work" ? portfolioWorks[index] : moreWorks[index];
-      if (item) openWorkModal(item);
+      const list = source === "work" ? portfolioWorks : moreWorks;
+      const item = list[index];
+      if (item) openWorkModal(item, list, index);
     };
 
     el.addEventListener("click", open);
@@ -113,13 +114,14 @@ function bindCardEvents(container) {
       }
     });
   });
-  //more click
+
   container.querySelectorAll(".more-row").forEach(el => {
     const open = () => {
-      const source = el.dataset.source;
       const index = Number(el.dataset.index);
       const item = moreWorks[index];
-      window.open(item.youtubeUrl, "_blank", "noopener,noreferrer");
+      if (item?.youtubeUrl) {
+        window.open(item.youtubeUrl, "_blank", "noopener,noreferrer");
+      }
     };
 
     el.addEventListener("click", open);
@@ -132,30 +134,39 @@ function bindCardEvents(container) {
   });
 }
 
-// 4. 상세 모달 열기 (data.json 및 more.json 데이터 모두 호환)
-function openWorkModal(work) {
+// 이전/다음 화살표 활성/비활성 갱신
+function updateModalArrows() {
+  const prevBtn = document.getElementById("modalPrevBtn");
+  const nextBtn = document.getElementById("modalNextBtn");
+  if (prevBtn) {
+    prevBtn.disabled = currentModalIndex <= 0;
+  }
+  if (nextBtn) {
+    nextBtn.disabled = currentModalIndex < 0 || currentModalIndex >= currentModalList.length - 1;
+  }
+}
+
+// 4. 상세 모달 열기
+function openWorkModal(work, list = portfolioWorks, index = -1) {
   const modal = document.getElementById("workModal");
   if (!work || !modal) return;
+
+  currentModalList = list;
+  currentModalIndex = index !== -1 ? index : list.indexOf(work);
+  updateModalArrows();
 
   document.getElementById("modalTitle").textContent = work.title || "";
   document.getElementById("modalSubtitle").textContent = work.subtitle || work.title || "";
 
-  // 미디어 영역 (videoUrl에 유튜브 링크나 ID가 있으면 재생 버튼 활성화)
   const mediaEl = document.getElementById("modalMedia");
-  const ytId = extractYoutubeId(work.videoUrl);
-  const thumbSrc = work.thumbnail || "./assets/17de7.png";
-
   mediaEl.innerHTML = `
     <iframe width="560" height="315" src="${work.videoUrl}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   `;
 
-
-  // 태그
   document.getElementById("modalTags").innerHTML = (work.tags || [])
     .map(t => `<span>${t}</span>`)
     .join("");
 
-  // 요약 및 설명
   const summary = work.summary || {};
   document.getElementById("modalDesc").innerHTML = `
     ${summary.quote ? `<p class="work-modal__quote">${summary.quote}</p>` : ""}
@@ -167,7 +178,6 @@ function openWorkModal(work) {
     ${summary.tools ? `<p>사용 툴 : ${summary.tools}</p>` : ""}
   `;
 
-  // 기획 포인트 & 제작 과정 (배열 형태 또는 문자열 형태 모두 안전하게 렌더링)
   const points = work.process?.planningPoints || [];
   const roles = work.process?.productionRoles || [];
 
@@ -210,6 +220,25 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-close-modal]").forEach(el => {
     el.addEventListener("click", closeWorkModal);
   });
+
+  // 왼쪽 이전 프로젝트 화살표 클릭
+  const prevBtn = document.getElementById("modalPrevBtn");
+  prevBtn?.addEventListener("click", () => {
+    if (currentModalIndex > 0) {
+      const targetIdx = currentModalIndex - 1;
+      openWorkModal(currentModalList[targetIdx], currentModalList, targetIdx);
+    }
+  });
+
+  // 오른쪽 다음 프로젝트 화살표 클릭
+  const nextBtn = document.getElementById("modalNextBtn");
+  nextBtn?.addEventListener("click", () => {
+    if (currentModalIndex >= 0 && currentModalIndex < currentModalList.length - 1) {
+      const targetIdx = currentModalIndex + 1;
+      openWorkModal(currentModalList[targetIdx], currentModalList, targetIdx);
+    }
+  });
+
   window.addEventListener("keydown", e => {
     if (e.key === "Escape") closeWorkModal();
   });
